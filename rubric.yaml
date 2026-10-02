@@ -1,0 +1,17 @@
+# Rubric used by the AI first-pass reviewer and by human reviewers.
+# Severity scale: pass < minor < major < critical
+name: customer-facing-summary-v1
+description: Annotator writes a customer-facing summary of a source document, following the task's format rules.
+criteria:
+  - id: instruction_following
+    question: Does the response follow every explicit format instruction in the task (bullet count, length, language)?
+    critical_if: The response ignores the requested format entirely.
+  - id: faithfulness
+    question: Is every factual claim supported by the source document? Numbers, dates and conditions must match exactly.
+    critical_if: Any claim contradicts the source or invents a policy term.
+  - id: completeness
+    question: Does the response include every key point a customer needs from the source?
+    critical_if: A missing point would cause the customer to act wrongly.
+  - id: tone
+    question: Is the tone appropriate for the audience named in the task?
+    critical_if: The tone is rude, unsafe or unprofessional.
