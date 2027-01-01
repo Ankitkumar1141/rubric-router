@@ -144,7 +144,8 @@ class HeuristicJudge:
 
         if "completeness" in ids:
             key_nums = {n for n in _NUM.findall(source)}
-            missing = [n for n in key_nums if n not in response]
+            reported = {re.sub(r"\s+", "", n) for n in _NUM.findall(response)}
+            missing = [n for n in key_nums if re.sub(r"\s+", "", n) not in reported]
             if missing:
                 findings.append(Finding(criterion="completeness", severity="major",
                                         rationale=f"Key figures from the source are missing: {', '.join(sorted(missing))}."))
