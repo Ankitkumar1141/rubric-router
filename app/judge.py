@@ -133,7 +133,11 @@ class HeuristicJudge:
         if "faithfulness" in ids:
             src_nums = {n.replace(" ", "") for n in _NUM.findall(source)}
             bad = sorted({n for n in _NUM.findall(response) if n.replace(" ", "") not in src_nums})
-            absol = [w for w in _ABSOLUTES if w in response.lower() and w not in source.lower()]
+            absol = []
+            for term in _ABSOLUTES:
+                pattern = rf"\b{re.escape(term)}\b"
+                if re.search(pattern, response, re.I) and not re.search(pattern, source, re.I):
+                    absol.append(term)
             if bad or absol:
                 parts = ([f"numbers not in source: {', '.join(bad)}"] if bad else []) + \
                         ([f"absolute terms not in source: {', '.join(absol)}"] if absol else [])
