@@ -164,4 +164,6 @@ class HeuristicJudge:
 
 def make_judge(backend: str | None = None) -> Judge:
     backend = (backend or os.getenv("JUDGE_BACKEND", "heuristic")).lower()
+    if backend not in {"groq", "heuristic"}:
+        raise ValueError(f"Unknown judge backend: {backend}")
     return GroqJudge() if backend == "groq" else HeuristicJudge()
