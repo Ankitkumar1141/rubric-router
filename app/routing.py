@@ -20,6 +20,8 @@ def route(submission_id: int, overall: str) -> str:
         return "human_review"
     if overall == "minor":
         return "spot_check" if _sample(submission_id, SPOT_CHECK_RATE) else "approved"
+    if overall != "pass":
+        return "human_review"
     return "audit" if _sample(submission_id, AUDIT_RATE) else "approved"
 
 
